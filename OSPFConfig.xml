@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<OSPFASConfig>
+    <!-- Tek alan: Area 0 (backbone). Area 0 için ayrı <Area> etiketi gerekmiyor. -->
+
+    <!-- ===================== AS 65001 (halka) ===================== -->
+    <Router name="H1">
+        <PointToPointInterface ifName="ppp0" areaID="0.0.0.0" interfaceOutputCost="10"/> <!-- → H2 (ana yol) -->
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="30"/> <!-- → H4 -->
+        <BroadcastInterface    ifName="eth0" areaID="0.0.0.0" interfaceOutputCost="10" interfaceMode="Passive"/> <!-- kaynak LAN -->
+    </Router>
+
+    <Router name="H2">
+        <PointToPointInterface ifName="ppp0" areaID="0.0.0.0" interfaceOutputCost="10"/> <!-- → H1 (ana yol) -->
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="10"/> <!-- → H3 (ana yol) -->
+    </Router>
+
+    <Router name="H3">
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>                          <!-- ← YENİ: router ID 10.255.0.3 -->
+        <PointToPointInterface ifName="ppp0" areaID="0.0.0.0" interfaceOutputCost="10"/> <!-- → H2 (ana yol) -->
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="30"/> <!-- → H4 -->
+        <!-- ppp2 → E1: eBGP, OSPF yok -->
+    </Router>
+
+    <Router name="H4">
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>                          <!-- ← YENİ: router ID 10.255.0.4 -->
+        <PointToPointInterface ifName="ppp0" areaID="0.0.0.0" interfaceOutputCost="30"/> <!-- → H1 -->
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="30"/> <!-- → H3 -->
+        <!-- ppp2 → C2: eBGP, OSPF yok -->
+    </Router>
+
+    <!-- ===================== AS 65003 (hiyerarşik) ===================== -->
+    <Router name="E1">
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>                          <!-- ← YENİ: router ID 10.255.0.11 -->
+        <!-- ppp0 → H3: eBGP, OSPF yok -->
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="10"/> <!-- → C1 (ana yol) -->
+        <PointToPointInterface ifName="ppp2" areaID="0.0.0.0" interfaceOutputCost="30"/> <!-- → C2 -->
+    </Router>
+
+    <Router name="C1">
+        <PointToPointInterface ifName="ppp0" areaID="0.0.0.0" interfaceOutputCost="10"/> <!-- → E1 (ana yol) -->
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="10"/> <!-- → E3 (ana yol) -->
+        <PointToPointInterface ifName="ppp2" areaID="0.0.0.0" interfaceOutputCost="30"/> <!-- → C2 (çekirdek-çekirdek) -->
+    </Router>
+
+    <Router name="C2">
+        <LoopbackInterface     ifName="lo0"  areaID="0.0.0.0"/>                          <!-- ← YENİ: router ID 10.255.0.12 -->
+        <!-- ppp0 → H4: eBGP, OSPF yok -->
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="30"/> <!-- → E1 -->
+        <PointToPointInterface ifName="ppp2" areaID="0.0.0.0" interfaceOutputCost="30"/> <!-- → E3 -->
+        <PointToPointInterface ifName="ppp3" areaID="0.0.0.0" interfaceOutputCost="30"/> <!-- → C1 -->
+    </Router>
+
+    <Router name="E3">
+        <PointToPointInterface ifName="ppp0" areaID="0.0.0.0" interfaceOutputCost="10"/> <!-- → C1 (ana yol) -->
+        <PointToPointInterface ifName="ppp1" areaID="0.0.0.0" interfaceOutputCost="30"/> <!-- → C2 -->
+        <BroadcastInterface    ifName="eth0" areaID="0.0.0.0" interfaceOutputCost="10" interfaceMode="Passive"/> <!-- alıcı LAN -->
+    </Router>
+</OSPFASConfig>

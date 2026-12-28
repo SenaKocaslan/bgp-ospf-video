@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<BGPConfig>
+
+    <!-- ===== AS 65001 (halka): sınır router'ları H3 (ana), H4 (yedek) ===== -->
+    <AS id="65001">
+        <Router interAddr="10.255.0.3" redistributeInternal="true" redistributeOspf="O"/> <!-- H3 -->
+        <Router interAddr="10.255.0.4" redistributeInternal="true" redistributeOspf="O"/> <!-- H4 -->
+    </AS>
+
+    <!-- ===== AS 65003 (hiyerarşik): sınır router'ları E1 (ana), C2 (yedek) ===== -->
+    <AS id="65003">
+        <Router interAddr="10.255.0.11" redistributeInternal="true" redistributeOspf="O"/> <!-- E1 -->
+        <Router interAddr="10.255.0.12" redistributeInternal="true" redistributeOspf="O"/> <!-- C2 -->
+    </AS>
+
+    <!-- ===== eBGP oturumları (AS'ler arası) ===== -->
+    <Session id="1"> <!-- ana hat: H3 - E1 -->
+        <Router exterAddr="10.100.1.1"/> <!-- H3 -->
+        <Router exterAddr="10.100.1.2"/> <!-- E1 -->
+    </Session>
+
+    <Session id="2"> <!-- yedek hat: H4 - C2 -->
+        <Router exterAddr="10.100.2.1"/> <!-- H4 -->
+        <Router exterAddr="10.100.2.2"/> <!-- C2 -->
+    </Session>
+
+</BGPConfig>

@@ -1,0 +1,57 @@
+<config>
+    <!-- ===== AS 65001 (halka) : 10.1.x.0/30 ===== -->
+    <interface hosts="H1" names="ppp0" address="10.1.1.1" netmask="255.255.255.0"/>
+    <interface hosts="H2" names="ppp0" address="10.1.1.2" netmask="255.255.255.0"/>
+
+    <interface hosts="H1" names="ppp1" address="10.1.2.1" netmask="255.255.255.0"/>
+    <interface hosts="H4" names="ppp0" address="10.1.2.2" netmask="255.255.255.0"/>
+
+    <interface hosts="H2" names="ppp1" address="10.1.3.1" netmask="255.255.255.0"/>
+    <interface hosts="H3" names="ppp0" address="10.1.3.2" netmask="255.255.255.0"/>
+
+    <interface hosts="H3" names="ppp1" address="10.1.4.1" netmask="255.255.255.0"/>
+    <interface hosts="H4" names="ppp1" address="10.1.4.2" netmask="255.255.255.0"/>
+
+    <!-- ===== eBGP linkleri : 10.100.x.0/30 ===== -->
+    <interface hosts="H3" names="ppp2" address="10.100.1.1" netmask="255.255.255.0"/>
+    <interface hosts="E1" names="ppp0" address="10.100.1.2" netmask="255.255.255.0"/>
+
+    <interface hosts="H4" names="ppp2" address="10.100.2.1" netmask="255.255.255.0"/>
+    <interface hosts="C2" names="ppp0" address="10.100.2.2" netmask="255.255.255.0"/>
+
+    <!-- ===== AS 65003 (hiyerarşik) : 10.3.x.0/30 ===== -->
+    <interface hosts="E1" names="ppp1" address="10.3.1.1" netmask="255.255.255.0"/>
+    <interface hosts="C1" names="ppp0" address="10.3.1.2" netmask="255.255.255.0"/>
+
+    <interface hosts="E1" names="ppp2" address="10.3.2.1" netmask="255.255.255.0"/>
+    <interface hosts="C2" names="ppp1" address="10.3.2.2" netmask="255.255.255.0"/>
+
+    <interface hosts="C1" names="ppp1" address="10.3.3.1" netmask="255.255.255.0"/>
+    <interface hosts="E3" names="ppp0" address="10.3.3.2" netmask="255.255.255.0"/>
+
+    <interface hosts="C2" names="ppp2" address="10.3.4.1" netmask="255.255.255.0"/>
+    <interface hosts="E3" names="ppp1" address="10.3.4.2" netmask="255.255.255.0"/>
+
+    <interface hosts="C1" names="ppp2" address="10.3.5.1" netmask="255.255.255.0"/>
+    <interface hosts="C2" names="ppp3" address="10.3.5.2" netmask="255.255.255.0"/>
+
+    <!-- ===== Host LAN'ları : /24 ===== -->
+    <interface hosts="H1"     names="eth0" address="192.168.2.1"  netmask="255.255.255.0"/>
+    <interface hosts="source" names="eth0" address="192.168.2.10" netmask="255.255.255.0"/>
+
+    <interface hosts="E3"   names="eth0" address="192.168.3.1"  netmask="255.255.255.0"/>
+    <interface hosts="sink" names="eth0" address="192.168.3.10" netmask="255.255.255.0"/>
+
+    <!-- ===== Host'ların varsayılan ağ geçidi ===== -->
+    <route hosts="source" destination="*" netmask="*" gateway="192.168.2.1" interface="eth0"/>
+    <route hosts="sink"   destination="*" netmask="*" gateway="192.168.3.1" interface="eth0"/>
+    
+        <!-- ===== Loopback: sınır router'larının kimliği (router ID) ===== -->
+    <interface hosts="H3" names="lo0" address="10.255.0.3"  netmask="255.255.255.255"/>
+    <interface hosts="H4" names="lo0" address="10.255.0.4"  netmask="255.255.255.255"/>
+    <interface hosts="E1" names="lo0" address="10.255.0.11" netmask="255.255.255.255"/>
+    <interface hosts="C2" names="lo0" address="10.255.0.12" netmask="255.255.255.255"/>
+    
+    
+    
+</config>

@@ -1,0 +1,10 @@
+results/
+out/
+proje
+proje_dbg
+*.vec
+*.vci
+*.sca
+*.elog
+.qtenvrc
+__pycache__/
